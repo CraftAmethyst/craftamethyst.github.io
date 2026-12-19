@@ -1,0 +1,66 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            lumdoc/package-lock.json
+            lumdl/package-lock.json
+
+      - name: Build documentation site
+        working-directory: lumdoc
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build download site
+        working-directory: lumdl
+        env:
+          SITE_URL: https://craftamethyst.github.io/lumdl
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble Pages artifact
+        run: |
+          stage="$RUNNER_TEMP/pages"
+          mkdir -p "$stage/lumdoc" "$stage/lumdl"
+          cp index.html .nojekyll "$stage/"
+          cp -R lumdoc/.vitepress/dist/. "$stage/lumdoc/"
+          cp -R lumdl/dist/. "$stage/lumdl/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
