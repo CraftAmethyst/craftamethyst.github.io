@@ -18,8 +18,8 @@ const otherPath = computed(
     }`,
 )
 const docsUrl = isZh
-  ? 'https://lum.rimecraft.top/'
-  : 'https://lum.rimecraft.top/en/'
+  ? 'https://craftamethyst.github.io/lumdoc/'
+  : 'https://craftamethyst.github.io/lumdoc/en/'
 const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
 </script>
 
