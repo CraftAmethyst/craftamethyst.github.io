@@ -1,8 +1,55 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-22T22:06:43.164Z",
+  "generatedAt": "2026-12-19T21:47:38.644Z",
   "repo": "CraftAmethyst/Luminara",
   "releases": [
+    {
+      "id": 489125754,
+      "tag": "Trials/2.0.0-alpha.4",
+      "tagPrefix": "Trials",
+      "branch": "trials",
+      "version": "2.0.0-alpha.4",
+      "name": "Trials/2.0.0-alpha.4",
+      "htmlUrl": "https://github.com/CraftAmethyst/Luminara/releases/tag/Trials/2.0.0-alpha.4",
+      "publishedAt": "2026-12-19T13:49:10Z",
+      "prerelease": true,
+      "legacy": false,
+      "assets": [
+        {
+          "id": 906167906,
+          "name": "luminara-forge-1.20.1-2.0.0-alpha.4.jar",
+          "size": 29630358,
+          "downloadUrl": "https://github.com/CraftAmethyst/Luminara/releases/download/Trials/2.0.0-alpha.4/luminara-forge-1.20.1-2.0.0-alpha.4.jar",
+          "loader": "forge",
+          "loaderSource": "filename",
+          "minecraft": "1.20.1",
+          "minecraftSource": "filename",
+          "compatibility": "supported",
+          "checksum": {
+            "sha256": "f9135b2c4526bb8b5dbbc0862aa4bcaf47da1fdce78349f174cd8bc4aec1220b",
+            "source": "github-digest",
+            "file": null
+          }
+        },
+        {
+          "id": 906167907,
+          "name": "luminara-fabric-1.20.1-2.0.0-alpha.4.jar",
+          "size": 32432557,
+          "downloadUrl": "https://github.com/CraftAmethyst/Luminara/releases/download/Trials/2.0.0-alpha.4/luminara-fabric-1.20.1-2.0.0-alpha.4.jar",
+          "loader": "fabric",
+          "loaderSource": "filename",
+          "minecraft": "1.20.1",
+          "minecraftSource": "filename",
+          "compatibility": "supported",
+          "checksum": {
+            "sha256": "7b4439295ae455b37a719fd81232af36e016d0cf7191c35082f14de5bc7ffcf3",
+            "source": "github-digest",
+            "file": null
+          }
+        }
+      ],
+      "otherAssets": []
+    },
     {
       "id": 454757115,
       "tag": "Trials/2.0.0-alpha.3",
