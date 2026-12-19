@@ -23,16 +23,17 @@ jobs:
           node-version: 22
       - name: Fetch release snapshot
         run: node scripts/fetch-releases.mjs
+        working-directory: lumdl
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit changed snapshot
         run: |
-          if git diff --quiet -- src/data/releases.json; then
+          if git diff --quiet -- lumdl/src/data/releases.json; then
             echo "No release changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/releases.json
+          git add lumdl/src/data/releases.json
           git commit -m "chore(data): refresh GitHub release snapshot"
           git push
