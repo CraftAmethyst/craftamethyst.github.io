@@ -212,6 +212,11 @@
     padding-left: 32px;
     width: var(--vp-sidebar-width);
   }
+
+  #app .VPNavBar.has-sidebar .title {
+    padding-left: 32px;
+    width: var(--vp-sidebar-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
