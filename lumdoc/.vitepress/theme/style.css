@@ -30,10 +30,11 @@
   --vp-c-brand-3: var(--luminara-blue);
   --vp-c-brand-soft: var(--luminara-surface);
   --vp-button-brand-text: var(--luminara-ink);
+  --vp-button-brand-bg: var(--luminara-line);
+  --vp-button-brand-hover-bg: #b7defa;
+  --vp-button-brand-active-bg: #a7d6f4;
   --vp-button-brand-hover-text: var(--luminara-ink);
-  --vp-button-brand-hover-bg: var(--luminara-line);
   --vp-button-brand-active-text: var(--luminara-ink);
-  --vp-button-brand-active-bg: var(--luminara-line);
   --vp-button-alt-bg: var(--luminara-surface);
   --vp-button-alt-border: var(--luminara-line);
   --vp-button-alt-hover-bg: var(--luminara-line);
@@ -203,6 +204,13 @@
 
   .VPContent.has-sidebar ~ .site-footer {
     margin-inline-start: calc(max(0px, (100vw - var(--vp-layout-max-width)) / 2) + var(--vp-sidebar-width));
+  }
+}
+
+@media (min-width: 1440px) {
+  #app .VPSidebar {
+    padding-left: 32px;
+    width: var(--vp-sidebar-width);
   }
 }
 
