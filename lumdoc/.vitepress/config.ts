@@ -32,7 +32,15 @@ export default defineConfig<LuminaraThemeConfig>({
         ],
         sidebar: [{
           text: '指南',
-          items: [{ text: '开始阅读', link: '/getting-started' }],
+          items: [
+            { text: '服主手册', link: '/getting-started' },
+            { text: '安装、升级与迁移', link: '/server/installation' },
+            { text: '服务端配置', link: '/server/configuration' },
+            { text: '插件和权限', link: '/server/plugins-and-permissions' },
+            { text: 'Velocity 代理', link: '/server/velocity' },
+            { text: '日常运维', link: '/server/operations' },
+            { text: '故障排查', link: '/server/troubleshooting' },
+          ],
         }],
         langMenuLabel: '切换语言',
         sidebarMenuLabel: '文档导航',
@@ -65,7 +73,15 @@ export default defineConfig<LuminaraThemeConfig>({
         ],
         sidebar: [{
           text: 'Guide',
-          items: [{ text: 'Get started', link: '/en/getting-started' }],
+          items: [
+            { text: 'Server owner guide', link: '/en/getting-started' },
+            { text: 'Install, update, migrate', link: '/en/server/installation' },
+            { text: 'Server configuration', link: '/en/server/configuration' },
+            { text: 'Plugins and permissions', link: '/en/server/plugins-and-permissions' },
+            { text: 'Velocity proxy', link: '/en/server/velocity' },
+            { text: 'Routine operations', link: '/en/server/operations' },
+            { text: 'Troubleshooting', link: '/en/server/troubleshooting' },
+          ],
         }],
         langMenuLabel: 'Change language',
         footerNav: {

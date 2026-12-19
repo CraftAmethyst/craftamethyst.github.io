@@ -5,7 +5,7 @@ titleTemplate: false
 markdownStyles: false
 hero:
   name: Luminara
-  tagline: Bukkit, Spigot, and Paper plugin compatibility for Forge and Fabric servers.
+  tagline: Bukkit, Spigot, and Paper plugin compatibility for Forge and Fabric servers. The operator guide covers setup, migration, configuration, and routine operations.
   actions:
     - theme: brand
       text: Get started
@@ -29,7 +29,10 @@ hero:
 <section class="home-next" aria-labelledby="next-steps">
 <h2 id="next-steps">Next steps</h2>
 
-- [Get started](./getting-started.md)
+- [Server owner guide](./getting-started.md)
+- [Install, update, and migrate](./server/installation.md)
+- [Plugins and permissions](./server/plugins-and-permissions.md)
+- [Troubleshooting](./server/troubleshooting.md)
 - [Get the latest release](https://craftamethyst.github.io/lumdl/)
 
 </section>
