@@ -10,10 +10,10 @@ const props = defineProps<{ locale: Locale; branch: BranchId }>();
 const { t } = useI18n();
 
 const isZh = props.locale === "zh";
-const homePath = isZh ? "/" : "/en/";
+const homePath = isZh ? "/lumdl/" : "/lumdl/en/";
 const otherPath = computed(
   () =>
-    `${isZh ? "/en/" : "/"}${
+    `${isZh ? "/lumdl/en/" : "/lumdl/"}${
       props.branch === "feudalkings" ? "?branch=feudalkings" : ""
     }`,
 );
