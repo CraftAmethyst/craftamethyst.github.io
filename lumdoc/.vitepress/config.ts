@@ -20,6 +20,7 @@ export default defineConfig({
     root: {
       label: "简体中文",
       lang: "zh-CN",
+      link: "/lumdl/",
       title: "Luminara 服主文档",
       description:
         "Luminara Forge、NeoForge、Fabric + Bukkit/Spigot/Paper 兼容服务端的服主文档",
@@ -94,7 +95,7 @@ export default defineConfig({
     en: {
       label: "English",
       lang: "en-US",
-      link: "/en/",
+      link: "/lumdl/en/",
       title: "Luminara Server Admin Docs",
       description:
         "Server administrator documentation for Luminara Forge, NeoForge, and Fabric + Bukkit/Spigot/Paper hybrid server",
