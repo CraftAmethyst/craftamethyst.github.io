@@ -178,4 +178,18 @@
     padding-right: 2rem;
     padding-left: var(--vp-sidebar-width);
   }
+
+  #app .VPDoc.has-sidebar .container {
+    justify-content: stretch;
+    max-width: none;
+  }
+
+  #app .VPDoc.has-sidebar .content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #app .VPDoc.has-sidebar .content-container {
+    max-width: none;
+  }
 }
