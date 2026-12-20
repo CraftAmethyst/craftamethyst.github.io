@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/instrument-serif-400-latin.woff2") format("woff2");
+  src: url("../../public/fonts/instrument-serif-400-latin.woff2") format("woff2");
 }
 
 :root {
@@ -63,18 +63,35 @@
   display: none;
 }
 
-.nav-forked {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.6rem;
-  color: var(--vp-c-text-2);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.4;
-  white-space: nowrap;
+/* Keep the header independent of the centered page and sidebar gutters. */
+.VPNavBar {
+  --vp-layout-max-width: 100vw;
+  --vp-nav-logo-height: 28px;
 }
 
-@media (max-width: 60rem) {
+.VPNavBar .VPNavBarTitle > .title {
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center start;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.VPNavBarTitle .logo {
+  grid-row: 1 / span 2;
+}
+
+.nav-forked {
+  color: var(--vp-c-text-2);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+@media (max-width: 959px) {
+  .VPNavBarTitle .logo {
+    grid-row: auto;
+  }
+
   .nav-forked {
     display: none;
   }
@@ -160,13 +177,5 @@
   #app .VPContent.has-sidebar {
     padding-right: 2rem;
     padding-left: var(--vp-sidebar-width);
-  }
-
-  #app .VPNavBar.has-sidebar {
-    --vp-nav-col-offset: var(--vp-sidebar-width);
-  }
-
-  #app .VPNavBar.has-sidebar .container {
-    max-width: none;
   }
 }
