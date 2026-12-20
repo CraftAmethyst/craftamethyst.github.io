@@ -67,6 +67,9 @@
 .VPNavBar {
   --vp-layout-max-width: 100vw;
   --vp-nav-logo-height: 28px;
+  background: var(--vp-nav-bg-color);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
 }
 
 .VPNavBar .VPNavBarTitle > .title {
@@ -101,21 +104,13 @@
 
 .home-product {
   --lp-bg: #f9fdff;
-  --lp-panel: #eaf5ff;
-  --lp-panel-hover: #e1f1ff;
-  --lp-ink: #0f172a;
-  --lp-muted: #5b6b80;
-  --lp-line: #e2effa;
-  --lp-line-strong: #d4e6f5;
-  --lp-accent: #1f6fce;
-  --lp-accent-soft: #e6f2ff;
-  --lp-btn: #0f172a;
-  --lp-btn-ink: #ffffff;
-  --lp-btn-hover: #1e293b;
-  --lp-soft-btn-bg: #cfe4ff;
-  --lp-soft-btn-border: #a9cdf8;
-  --lp-soft-btn-ink: #16477f;
-  --lp-soft-btn-hover: #c0daff;
+  --lp-panel: #edf7ff;
+  --lp-ink: #102d4a;
+  --lp-muted: #4c637a;
+  --lp-line: #d6e8f5;
+  --lp-line-strong: #90adc6;
+  --lp-accent: #125ab2;
+  --lp-accent-soft: #d8ebff;
 
   --vp-layout-max-width: 70rem;
   --vp-nav-bg-color: rgba(249, 253, 255, 0.72);
@@ -127,27 +122,26 @@
 
 .dark .home-product {
   --lp-bg: #081321;
-  --lp-panel: #0f1f33;
-  --lp-panel-hover: #152a43;
+  --lp-panel: #172f4f;
   --lp-ink: #f1f5f9;
-  --lp-muted: #9aa8ba;
-  --lp-line: #1a2e45;
-  --lp-line-strong: #2a4360;
+  --lp-muted: #b1c5da;
+  --lp-line: #263e5c;
+  --lp-line-strong: #6484a6;
   --lp-accent: #78b4ff;
   --lp-accent-soft: rgba(120, 180, 255, 0.12);
-  --lp-btn: #f1f5f9;
-  --lp-btn-ink: #0b0f14;
-  --lp-btn-hover: #dbe4ef;
-  --lp-soft-btn-bg: rgba(120, 180, 255, 0.18);
-  --lp-soft-btn-border: rgba(120, 180, 255, 0.3);
-  --lp-soft-btn-ink: #b7d6ff;
-  --lp-soft-btn-hover: rgba(120, 180, 255, 0.26);
+
   --vp-nav-bg-color: rgba(8, 19, 33, 0.72);
 }
 
 .home-product .VPNavBarTitle .title {
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
+}
+
+.home-product .VPNavBar {
+  background: color-mix(in srgb, var(--lp-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
 }
 
 .home-product .VPNavBar .divider-line {
