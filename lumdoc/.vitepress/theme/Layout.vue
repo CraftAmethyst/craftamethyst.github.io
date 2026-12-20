@@ -1,19 +1,19 @@
-<script setup lang="ts">
-import { useData, withBase } from 'vitepress'
-import DefaultTheme from 'vitepress/theme'
-import type { LuminaraThemeConfig } from '../config'
-import SiteFooter from './components/SiteFooter.vue'
+<script setup>
+import { computed } from "vue";
+import { useData } from "vitepress";
+import DefaultTheme from "vitepress/theme";
 
-const { theme } = useData<LuminaraThemeConfig>()
+const DefaultLayout = DefaultTheme.Layout;
+const { lang } = useData();
+const isEn = computed(() => (lang.value || "").toLowerCase().startsWith("en"));
 </script>
 
 <template>
-  <DefaultTheme.Layout>
-    <template #home-hero-image>
-      <img class="hero-brand" :src="withBase('/logo-rounded.png')" alt="Luminara" width="320" height="320" />
+  <DefaultLayout>
+    <template #nav-bar-title-after>
+      <span class="nav-forked">
+        {{ isEn ? "Forked from" : "Fork 自" }} Arclight
+      </span>
     </template>
-    <template #layout-bottom>
-      <SiteFooter v-if="theme.footerNav" v-bind="theme.footerNav" />
-    </template>
-  </DefaultTheme.Layout>
+  </DefaultLayout>
 </template>
