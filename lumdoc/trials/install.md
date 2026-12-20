@@ -1,3 +1,8 @@
+---
+title: stable/Trials 安装
+description: 在 Minecraft 1.20.1 Forge 服务端安装 Luminara 并检查首次启动。
+---
+
 # stable/Trials 安装
 
 本页只适用于 Minecraft `1.20.1`、Forge `47.x` 和 Java `17`。
@@ -43,5 +48,3 @@ server/
 ## 4. 验证
 
 确认根目录生成 `luminara.yml`，服务器进入 `Done (...)` 后执行 `/luminara info`。提交问题时附上完整日志、Mod/插件列表和该命令输出。
-
-连接地址为 `lum.rimecraft.top`；端口、防火墙和代理仍需按 `server.properties` 及网络环境配置。

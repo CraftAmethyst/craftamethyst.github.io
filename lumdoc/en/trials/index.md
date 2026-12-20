@@ -7,7 +7,11 @@ description: Luminara stable/Trials branch server admin entry point
 
 ## Minecraft 1.20.1 · Forge 47.x · Java 17
 
-This is the Forge branch targeting Minecraft `1.20.1`. Luminara runs as a Forge mod while providing Bukkit/Spigot and partial Paper API compatibility.
+::: tip
+Since 2.0.0-alpha.4, Luminara supports the full Paper API and can load Paper API plugins natively.
+:::
+
+This is the Forge branch targeting Minecraft `1.20.1`. Luminara runs as a Forge mod while providing Bukkit/Spigot and full Paper API compatibility.
 
 ### Target Environment
 

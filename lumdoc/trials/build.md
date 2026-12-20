@@ -1,132 +1,97 @@
+---
+title: stable/Trials 构建与开发
+description: 从源码构建 Minecraft 1.20.1 的 Forge 与 Fabric Luminara
+---
+
 # stable/Trials 构建与开发
 
-本页记录面向 Minecraft `1.20.1` + Forge `47.x` 的 `stable/Trials` 分支源码构建、测试与开发规范。日常服主部署请直接使用 [GitHub Releases](https://github.com/CraftAmethyst/Luminara/releases) 发布的预编译 Mod JAR。
+本页介绍 `stable/Trials` 分支的环境要求、Gradle 构建和主要模块。日常部署请从 [GitHub Releases](https://github.com/CraftAmethyst/Luminara/releases) 获取预编译 Mod；源码构建用于开发和验证改动。
 
 ## 环境要求
 
-| 项目     | 要求                             | 说明                               |
-| -------- | -------------------------------- | ---------------------------------- |
-| 操作系统 | Linux / macOS / Windows          | 支持 Bash、PowerShell 与 WSL       |
-| JDK      | 64 位 JDK `17`                   | 推荐 Eclipse Temurin 17 或 Zulu 17 |
-| Git      | 2.x 或更高                       | 发行构建任务依赖 Git 提交元数据    |
-| 网络连接 | 能够访问 Maven 仓库与 Forge 服务 | 首次构建需要拉取依赖与 Forge 资产  |
+| 项目 | 要求 |
+| --- | --- |
+| Minecraft | `1.20.1` |
+| Java | 64 位 JDK `17` |
+| Gradle | 使用仓库自带 Gradle Wrapper `8.11`，不需要单独安装 Gradle |
+| 网络 | 首次构建需访问 Gradle Plugin Portal、Mojang、Forge、Fabric、Paper 等依赖仓库 |
+
+构建前确认 `JAVA_HOME` 指向 JDK 17，并且 `java -version` 显示 Java 17。仓库根目录的 `gradle.properties` 将 Java Toolchain 版本设为 17。
 
 ## 获取源码
 
-克隆仓库并检出 `stable/Trials` 分支：
-
 ```bash
-git clone https://github.com/CraftAmethyst/Luminara.git
+git clone --branch stable/Trials https://github.com/CraftAmethyst/Luminara.git
 cd Luminara
-git checkout stable/Trials
 ```
 
-## 标准发行构建
+## 构建
 
-使用项目内置的 Gradle Wrapper 执行发行构建与静态约定校验：
+在仓库根目录运行完整构建：
 
 ::: code-group
 
-```bash [Linux / macOS / WSL]
-./gradlew check assembleForgeMod verifyForgeModDistribution
+```bash [Linux / macOS]
+./gradlew build
 ```
 
 ```powershell [Windows PowerShell]
-.\gradlew.bat check assembleForgeMod verifyForgeModDistribution
+.\gradlew.bat build
 ```
 
 ```cmd [Windows cmd]
-gradlew.bat check assembleForgeMod verifyForgeModDistribution
+gradlew.bat build
 ```
 
 :::
 
-### 构建产物
+`build` 会构建 `common`、`fabric` 和 `forge`，并运行各模块的检查任务。Forge 与 Fabric 的 `check` 都包含 Paper API 打包校验。首次执行可能需要下载 Minecraft、映射、Paper 输入和其他依赖。
 
-构建成功后，发行产物位于根目录 `build/distributions/`：
+只构建单个加载器时，可使用对应子项目任务：
+
+```bash
+./gradlew :fabric:build
+./gradlew :forge:build
+```
+
+Windows 请将命令中的 `./gradlew` 替换为 `gradlew.bat`。
+
+## 构建产物
+
+每个模块的 JAR 位于其 `build/libs/` 目录：
 
 ```text
-build/distributions/
-├── luminara-forge-1.20.1-1.0.15-hotfix.jar
-└── luminara-forge-1.20.1-1.0.15-hotfix.jar.sha256
+common/build/libs/luminara-common-1.20.1-<版本>.jar
+fabric/build/libs/luminara-fabric-1.20.1-<版本>.jar
+forge/build/libs/luminara-forge-1.20.1-<版本>.jar
 ```
 
-生成的 `.jar` 是标准的 Forge 服务端 Mod，直接放入 Dedicated Server 的 `mods/` 目录即可使用；`.sha256` 包含该产物的校验和。
+服务器部署使用 Fabric 或 Forge 的加载器 JAR，放入对应服务端的 `mods/` 目录。`common` 是供加载器模块共享的构建模块，不是单独部署的服务端 Mod。构建还会生成 sources 和 javadoc JAR，它们用于开发，不用于服务器部署。
 
-### 构建参数
+CI 执行 `./gradlew build`，然后将两个加载器 JAR 复制到根目录 `build/libs/`，并生成 `SHA256SUMS`。本地执行 `build` 时，加载器产物仍位于 `fabric/build/libs/` 和 `forge/build/libs/`。
 
-- **指定 Forge 版本**：默认情况下，构建脚本会自动获取适用于 Minecraft 1.20.1 的最新 Forge 版本。如需锁定特定 Forge 版本，可传入 `-PforgeVersion`：
+## 项目结构
 
-  ```bash
-  ./gradlew assembleForgeMod -PforgeVersion=47.4.22
-  ```
+仓库以 Gradle 多项目构建组织源码：
 
-- **指定 Git Commit Hash**：发行构建默认通过 `git rev-parse --short HEAD` 读取提交哈希并写入元数据。在分离 HEAD 或自定义打包流程中，可手动传入 7–40 位的十六进制 Commit Hash：
+| 子项目 | 内容 |
+| --- | --- |
+| `common` | Forge 与 Fabric 共用的 Luminara 逻辑、Bukkit/Paper 兼容代码和共享资源 |
+| `fabric` | Fabric Loader 入口、Mixin、元数据和 Fabric 专属代码 |
+| `forge` | Forge 入口、Mixin、元数据和 Forge 专属代码 |
+| `buildSrc` | 多项目构建约定及 Paper 源码校验、准备和补丁生成任务 |
 
-  ```bash
-  ./gradlew assembleForgeMod -PluminaraGitHash=a1b2c3d
-  ```
+公共行为放在 `common`；加载器入口、Mixin、服务和平台元数据放在对应的 `fabric` 或 `forge` 子项目。改动公共逻辑后，应通过 `./gradlew build` 一并检查两个加载器。
 
-## 静态校验与门禁
+## Paper 源码与补丁
 
-### Mod 约定校验 (`verifyForgeModDistribution`)
+`common/src/paper/includes.txt` 列出构建时从固定版本 Paper dev bundle 准备的源码，补丁保存在 `common/src/paper/patches/`。这些源码参与 `common` 编译，并由 Fabric 和 Forge 模块共享。构建会校验固定 Paper 输入文件的 SHA-256，并确认最终加载器 JAR 中包含预期 Paper API 类。
 
-`verifyForgeModDistribution` 会在打包完成后解包并对 Mod JAR 进行静态白名单与黑名单检查：
+修改已纳入清单的 Paper 类时，将变更记录为对应的 unified diff 补丁，不要把生成目录中的文件作为项目源码提交。比如 `org/bukkit/craftbukkit/v1_20_R1/CraftServer.java` 对应：
 
-- 确认包含 `META-INF/mods.toml`、`META-INF/accesstransformer.cfg`、`META-INF/luminara-version.properties` 等元数据。
-- 确认包含全部核心 Mixin 配置（`mixins.arclight.core.json`、`bukkit.json`、`forge.json`、`compat.json`、`impl.forge.optimization.json`）。
-- 确认 Manifest 包含 `MixinConnector: io.izzel.arclight.common.mod.ArclightConnector`。
-- 确认没有遗留历史启动器（Legacy Launcher）类文件与配置。
-
-### 运行环境冒烟测试 (`smokeServer`)
-
-Trials 提供了真实的 Forge 服务端集成冒烟测试：
-
-```bash
-./gradlew smokeServer
+```text
+common/src/paper/patches/org/bukkit/craftbukkit/v1_20_R1/CraftServer.java.patch
 ```
 
-`smokeServer` 任务会自动执行以下流程：
+修改后运行完整构建，确认补丁可以应用且两个加载器仍能通过 Paper API 校验。
 
-1. 下载并安装对应版本的干净 Forge Dedicated Server。
-2. 将构建出的 Luminara Mod 挂载到 `mods/`，并注入专用的测试 Mod（`smokeModJar`）与测试 Bukkit 插件（`smokePluginJar`）。
-3. 启动服务端进程，监听控制台输出并断言关键节点：
-   - 服务端正常进入 `Done (...)`。
-   - 测试 Mod 与测试插件正常启用并打出握手日志。
-   - Bukkit API 核心调用正常。
-   - JUL 到 Log4j 的日志路由桥接正常。
-   - 核心枚举去 final 化（`Material`、`SpawnCategory`）生效。
-   - `/luminara info` 与版本信息正确输出。
-
-如果需要在测试完成后保留测试服务端的完整目录以便手动调试或检查日志，使用：
-
-```bash
-./gradlew runNativeForgeServer
-```
-
-### 完整校验门禁 (`verify`)
-
-运行全部子模块测试、静态分发校验以及原生 Forge Dedicated Server 冒烟测试：
-
-```bash
-./gradlew verify
-```
-
-### 可重现构建检验 (`verifyReproducibleForgeMod`)
-
-当修改依赖配置、归档打包逻辑或底层字节码重映射时，可运行可重现构建检验：
-
-```bash
-./gradlew verifyReproducibleForgeMod
-```
-
-该任务会在临时目录中重复执行两次独立构建，并逐字节比对 Forge Mod JAR 中的每一个 Entry。
-
-## 模块结构与边界
-
-Trials 分支包含以下主要模块：
-
-- **`arclight-common`**：核心兼容层。包含 Bukkit/Spigot/Paper API 实现、通用 Mixin、事件分发桥接、服务端重映射与运行时支持。
-- **`arclight-forge`**：Forge 平台端实现。负责 Forge 事件总线挂载、Forge 专属 Mixin、平台元数据及 Mod JAR 打包。
-- **`i18n-config`**：配置与国际化系统。负责 `luminara.yml` 读写、版本元数据注入与多语言文本解析。
-- **`buildSrc`**：项目专用的 Gradle 插件与自定义任务（包含 Spigot 生成、重映射、Forge 冒烟测试及打包校验任务）。

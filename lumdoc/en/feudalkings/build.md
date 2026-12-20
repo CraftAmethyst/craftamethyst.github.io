@@ -1,3 +1,8 @@
+---
+title: stable/FeudalKings Build & Development
+description: Build and verify Minecraft 1.21.1 NeoForge and Fabric Luminara from source.
+---
+
 # stable/FeudalKings Build & Development
 
 This page documents the source code build, testing, and development specifications for the `stable/FeudalKings` branch targeting Minecraft `1.21.1` + NeoForge / Fabric. For routine server deployment, please directly use pre-compiled mod JARs published on [GitHub Releases](https://github.com/CraftAmethyst/Luminara/releases).

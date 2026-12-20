@@ -1,4 +1,6 @@
 ---
+title: Runtime API 示例
+description: 展示如何在 VitePress 页面中读取站点、主题、页面和 front matter 数据。
 outline: deep
 ---
 

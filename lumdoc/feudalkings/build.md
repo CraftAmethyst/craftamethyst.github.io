@@ -1,3 +1,8 @@
+---
+title: stable/FeudalKings 构建与开发
+description: 从源码构建和验证 Minecraft 1.21.1 的 NeoForge 与 Fabric Luminara。
+---
+
 # stable/FeudalKings 构建与开发
 
 本页记录面向 Minecraft `1.21.1` + NeoForge / Fabric 的 `stable/FeudalKings` 分支源码构建、测试与开发规范。日常服主部署请直接使用 [GitHub Releases](https://github.com/CraftAmethyst/Luminara/releases) 发布的预编译 Mod JAR。

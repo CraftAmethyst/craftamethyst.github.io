@@ -1,3 +1,8 @@
+---
+title: Compatibility and Performance Recommendations
+description: Review known modpack compatibility, incompatible components, and Luminara server performance guidance.
+---
+
 # Compatibility and Performance Recommendations
 
 A few points you need to know:
@@ -5,8 +10,6 @@ A few points you need to know:
 - No hybrid server software can guarantee absolute compatibility with all mods and plugins.
 
 - All hybrid server software prioritizes mod compatibility because they are inherently built by superimposing a Bukkit compatibility layer on top of a native Forge server.
-
-- Luminara is not a full Paper implementation. Whether a plugin works depends on the APIs it uses, its assumptions about vanilla behavior, and whether it conflicts with mod modifications. When encountering issues, first reproduce them in a minimal environment with only Luminara installed.
 
 - Simply and blindly stacking **too many** optimization mods usually does not improve server performance—especially now with more and more AI-slop optimization mods appearing, making it increasingly difficult to identify which optimization mods are genuinely helpful.
 
@@ -26,8 +29,9 @@ The following are modpacks explicitly compatible with Luminara:
 | [Better MC [FABRIC] BMC3](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc3) | 1.21.1 Fabric    | 🟢                | 🟡                   |
 | [All the Mods 9](https://www.curseforge.com/minecraft/modpacks/all-the-mods-9)                 | 1.20.1 Forge     | 🟢                | 🟢                   |
 | [落幕曲 Closing Song](https://www.mcmod.cn/modpack/1133.html)                                  | 1.20.1 Forge     | 🟢                | 🟢                   |
-| [GregTech Odyssey](https://gtodyssey.com/)                                                     | 1.20.1 Forge     | 🟢                | 🔴                   |
+| [GregTech Odyssey](https://gtodyssey.com/)                                                     | 1.20.1 Forge     | 🟢                | 🟡                   |
 | [香草纪元：食旅纪行 VanillaEra: FaresChron](https://www.mcmod.cn/modpack/1095.html)            | 1.20.1 Forge     | 🟢                | 🟡                   |
+| [Better MC [FABRIC] BMC2](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc2) | 1.20.1 Fabric    | 🟢                | 🟢                   |
 
 - 🟢 **Good Compatibility** — Works out of the box with no known conflicts.
 - 🟡 **Limited Compatibility** — Operable, but requires additional conditions (manual configuration changes, minor feature absences).
@@ -46,8 +50,6 @@ If the modpack you play is not on this list, don't worry. These are only the one
 
 - Plugins claiming to "automatically optimize server performance," such as LaggRemover. Such plugins often conflict with the server's own scheduling, and their benefits cannot be inferred from their names alone.
 - Anti-cheat plugins, such as GrimAC, Matrix, and Vulcan. They generally judge actions based only on vanilla behavior and may falsely flag mod items, entities, or interactions.
-- Plugins that heavily depend on Paper API. Luminara implements only a subset of common Paper APIs; if a plugin calls unimplemented methods, it may encounter missing classes, abnormal behavior, or crashes. Prefer distribution builds that provide Spigot API versions.
-
 This is not an exhaustive compatibility list. A plugin author's claim of "Paper support" does not equate to Luminara support; please check startup logs and plugin dependencies first, and verify on a test server before deploying.
 
 ## General / Large Modpack Optimizations

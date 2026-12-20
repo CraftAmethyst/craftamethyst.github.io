@@ -1,3 +1,8 @@
+---
+title: stable/FeudalKings 安装
+description: 在 Minecraft 1.21.1 NeoForge 或 Fabric 服务端安装 Luminara。
+---
+
 # stable/FeudalKings 安装
 
 本页只适用于 Minecraft `1.21.1`。请先确定整合包使用 NeoForge 还是 Fabric。

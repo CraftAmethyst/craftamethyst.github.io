@@ -1,12 +1,15 @@
+---
+title: 兼容性与性能建议
+description: 查看已知兼容的整合包、不兼容组件和 Luminara 服务端性能建议。
+---
+
 # 兼容性与性能建议
 
 你需要知道的几个点：
 
 - 任何的混合端都无法保证任何 Mod 与插件的绝对兼容。
 
-- 任何的混合端都优先保证 Mod 兼容性，因为都是原生基于 Forge 服务端叠加的 Bukkit兼容层。
-
-- Luminara 不是完整 Paper 实现。插件是否可用取决于它使用的 API、对原版行为的假设，以及是否与模组修改冲突。遇到问题时先在只安装 Luminara 的最小环境复现。
+- 任何的混合端都优先保证 Mod 兼容性，因为都是原生基于 Forge 服务端叠加的 Bukkit 兼容层。
 
 - 只是简单一味的堆砌 **过多的** 优化 Mod 通常无法提升服务器性能，尤其是现在越来越多 AI Slop 的优化 Mod 出现，使我们越来越难以甄别哪些优化 Mod 是有帮助的。
 
@@ -26,8 +29,9 @@
 | [Better MC [FABRIC] BMC3](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc3) | 1.21.1 Fabric   | 🟢       | 🟡       |
 | [All the Mods 9](https://www.curseforge.com/minecraft/modpacks/all-the-mods-9)                 | 1.20.1 Forge    | 🟢       | 🟢       |
 | [落幕曲 Closing Song](https://www.mcmod.cn/modpack/1133.html)                                  | 1.20.1 Forge    | 🟢       | 🟢       |
-| [GregTech Odyssey](https://gtodyssey.com/)                                                     | 1.20.1 Forge    | 🟢       | 🔴       |
+| [GregTech Odyssey](https://gtodyssey.com/)                                                     | 1.20.1 Forge    | 🟢       | 🟡       |
 | [香草纪元：食旅纪行 VanillaEra: FaresChron](https://www.mcmod.cn/modpack/1095.html)            | 1.20.1 Forge    | 🟢       | 🟡       |
+| [Better MC [FABRIC] BMC2](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc2)            | 1.20.1 Fabric    | 🟢       | 🟢       |
 
 - 🟢 **良好兼容** — 开箱即用，无已知冲突。
 - 🟡 **有限兼容** — 可运行，但需附加条件（手动改配置、小功能缺失）。
@@ -46,7 +50,6 @@
 
 - 声称“自动优化服务器性能”的插件，例如 LaggRemover。此类插件经常与服务端自身调度冲突，收益也无法从名称推断。
 - 反作弊插件，例如 GrimAC、Matrix、Vulcan。它们通常只按原版行为判断，可能误判模组物品、实体或交互。
-- 强依赖 Paper API 的插件。Luminara 只实现一部分常用 Paper API，插件若调用未实现方法可能缺类、行为异常或崩溃。优先选择提供 Spigot API 版本的发行包。
 
 这不是完整兼容清单。插件作者声称“支持 Paper”并不等于支持 Luminara；请先查看启动日志和插件依赖，再在备份服验证。
 

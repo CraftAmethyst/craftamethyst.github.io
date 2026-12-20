@@ -1,3 +1,8 @@
+---
+title: stable/FeudalKings Installation
+description: Install Luminara on a Minecraft 1.21.1 NeoForge or Fabric server.
+---
+
 # stable/FeudalKings Installation
 
 This page applies only to Minecraft `1.21.1`. Please first determine whether your modpack uses NeoForge or Fabric.

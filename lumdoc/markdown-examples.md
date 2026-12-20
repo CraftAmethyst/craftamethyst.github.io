@@ -1,3 +1,8 @@
+---
+title: Markdown 扩展示例
+description: 展示 VitePress 提供的 Markdown 扩展语法和自定义容器。
+---
+
 # Markdown Extension Examples
 
 This page demonstrates some of the built-in markdown extensions provided by VitePress.

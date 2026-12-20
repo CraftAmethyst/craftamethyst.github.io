@@ -7,7 +7,11 @@ description: Luminara stable/Trials 分支服主入口
 
 ## Minecraft 1.20.1 · Forge 47.x · Java 17
 
-这是面向 Minecraft `1.20.1` 的 Forge 分支。Luminara 以 Forge Mod 形式运行，同时提供 Bukkit/Spigot 以及部分 Paper API 兼容能力。
+::: tip
+自 2.0.0-alpha.4 起，Luminara 已经支持完整的 Paper API，可原生加载 Paper API 插件。
+:::
+
+这是面向 Minecraft `1.20.1` 的 Forge 分支。Luminara 以 Forge Mod 形式运行，同时提供 Bukkit/Spigot 以及完整 Paper API 兼容能力。
 
 ### 适用环境
 
