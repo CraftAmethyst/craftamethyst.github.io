@@ -1,254 +1,391 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
-  <meta name="description" content="CraftAmethyst 的开源项目与文档入口。">
-  <title>CraftAmethyst — 开源项目</title>
-  <script>
-    const isChinese = (navigator.languages?.[0] || navigator.language || "").toLowerCase().startsWith("zh");
-    document.documentElement.lang = isChinese ? "zh-CN" : "en";
-    document.title = isChinese ? "CraftAmethyst — 开源项目" : "CraftAmethyst — Open Source Projects";
-  </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #100d18;
-      --surface: #191423;
-      --surface-hover: #211a30;
-      --text: #f5f0ff;
-      --muted: #aaa0bc;
-      --accent: #c8a6ff;
-      --border: #352b47;
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100d18" />
+    <meta name="description" content="CraftAmethyst 的开源项目与文档入口。" />
+    <title>CraftAmethyst — 开源项目</title>
+    <script>
+      const isChinese = (navigator.languages?.[0] || navigator.language || "")
+        .toLowerCase()
+        .startsWith("zh");
+      document.documentElement.lang = isChinese ? "zh-CN" : "en";
+      document.title = isChinese
+        ? "CraftAmethyst — 开源项目"
+        : "CraftAmethyst — Open Source Projects";
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #100d18;
+        --surface: #191423;
+        --surface-hover: #211a30;
+        --text: #f5f0ff;
+        --muted: #aaa0bc;
+        --accent: #c8a6ff;
+        --border: #352b47;
+      }
 
-    * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
 
-    .lang-en { display: none; }
-    html[lang="en"] .lang-zh { display: none; }
-    html[lang="en"] .lang-en { display: initial; }
+      .lang-en {
+        display: none;
+      }
+      html[lang="en"] .lang-zh {
+        display: none;
+      }
+      html[lang="en"] .lang-en {
+        display: initial;
+      }
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 50% -15%, #382552 0, transparent 54%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% -15%, #382552 0, transparent 54%),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
 
-    a { color: inherit; }
+      a {
+        color: inherit;
+      }
 
-    .page {
-      width: min(100% - 40px, 920px);
-      margin: 0 auto;
-      padding: 28px 0 36px;
-    }
+      .page {
+        width: min(100% - 40px, 920px);
+        margin: 0 auto;
+        padding: 28px 0 36px;
+      }
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: .02em;
-      text-decoration: none;
-    }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
 
-    .mark {
-      display: block;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      object-fit: cover;
-    }
+      .mark {
+        display: block;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        object-fit: cover;
+      }
 
-    .github-link {
-      color: var(--muted);
-      font-size: 14px;
-      text-decoration: none;
-    }
+      .github-link {
+        color: var(--muted);
+        font-size: 14px;
+        text-decoration: none;
+      }
 
-    .github-link:hover, .github-link:focus-visible { color: var(--text); }
+      .github-link:hover,
+      .github-link:focus-visible {
+        color: var(--text);
+      }
 
-    main { padding: 74px 0 0; }
+      main {
+        padding: 74px 0 0;
+      }
 
-    h1 { margin: 0; font-size: 26px; letter-spacing: -.03em; }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
 
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 30px;
-      padding: 22px 24px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-    }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 30px;
+        padding: 22px 24px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+      }
 
-    .hero .mark { width: 54px; height: 54px; border-radius: 15px; }
-    .hero h1 { font-size: clamp(25px, 5vw, 34px); }
-    .hero p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+      .hero .mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+      }
+      .hero h1 {
+        font-size: clamp(25px, 5vw, 34px);
+      }
+      .hero p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
 
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-start;
-      gap: 16px;
-      margin: 0 0 18px;
-    }
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 16px;
+        margin: 0 0 18px;
+      }
 
-    h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+      h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
 
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
 
-    .project {
-      display: flex;
-      min-height: 178px;
-      flex-direction: column;
-      padding: 23px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      transition: background .18s ease, border-color .18s ease, transform .18s ease;
-    }
+      .project {
+        display: flex;
+        min-height: 178px;
+        flex-direction: column;
+        padding: 23px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        transition:
+          background 0.18s ease,
+          border-color 0.18s ease,
+          transform 0.18s ease;
+      }
 
-    .project:hover {
-      transform: translateY(-3px);
-      border-color: #665080;
-      background: var(--surface-hover);
-    }
+      .project:hover {
+        transform: translateY(-3px);
+        border-color: #665080;
+        background: var(--surface-hover);
+      }
 
-    .project-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+      .project-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
 
-    .project h3 { margin: 8px 0 0; font-size: 21px; letter-spacing: -.025em; }
+      .project h3 {
+        margin: 8px 0 0;
+        font-size: 21px;
+        letter-spacing: -0.025em;
+      }
 
-    .project p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+      .project p {
+        margin: 9px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
 
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 20px;
-    }
+      .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 20px;
+      }
 
-    .project-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 6px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-    }
+      .project-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 6px 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+      }
 
-    .project-links a.primary { border-color: #765a9a; background: #342447; }
-    .project-links a:hover, .project-links a:focus-visible { border-color: var(--accent); }
+      .project-links a.primary {
+        border-color: #765a9a;
+        background: #342447;
+      }
+      .project-links a:hover,
+      .project-links a:focus-visible {
+        border-color: var(--accent);
+      }
 
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 60px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-    }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 60px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+      }
 
-    footer a { text-decoration: none; }
-    footer a:hover, footer a:focus-visible { color: var(--text); }
+      footer a {
+        text-decoration: none;
+      }
+      footer a:hover,
+      footer a:focus-visible {
+        color: var(--text);
+      }
 
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
 
-    @media (max-width: 620px) {
-      .page { width: min(100% - 32px, 480px); padding-top: 20px; }
-      main { padding-top: 56px; }
-      .projects { grid-template-columns: 1fr; }
-      .project { min-height: 160px; }
-      footer { margin-top: 44px; }
-    }
+      @media (max-width: 620px) {
+        .page {
+          width: min(100% - 32px, 480px);
+          padding-top: 20px;
+        }
+        main {
+          padding-top: 56px;
+        }
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .project {
+          min-height: 160px;
+        }
+        footer {
+          margin-top: 44px;
+        }
+      }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <header>
-      <a class="brand" href="https://github.com/CraftAmethyst" aria-label="CraftAmethyst GitHub 主页">
-        <img class="mark" src="https://github.com/CraftAmethyst.png" alt="">
-        <span>CraftAmethyst</span>
-      </a>
-      <a class="github-link" href="https://github.com/CraftAmethyst">GitHub ↗</a>
-    </header>
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a
+          class="brand"
+          href="https://github.com/CraftAmethyst"
+          aria-label="CraftAmethyst GitHub 主页"
+        >
+          <img class="mark" src="https://github.com/CraftAmethyst.png" alt="" />
+          <span>CraftAmethyst</span>
+        </a>
+        <a class="github-link" href="https://github.com/CraftAmethyst"
+          >GitHub ↗</a
+        >
+      </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <img class="mark" src="https://github.com/CraftAmethyst.png" alt="">
-        <div>
-          <h1 id="hero-title">CraftAmethyst</h1>
-          <p><span class="lang-zh" lang="zh-CN">一个平平无奇的 Minecraft (Neo)Forge/Bukkit 开发组织。欢迎加入，一起参与项目或发起新项目。</span><span class="lang-en" lang="en">A mediocre Minecraft (Neo) Forge/Bukkit development organization. Join us to contribute or start a project.</span></p>
-        </div>
-      </section>
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <img class="mark" src="https://github.com/CraftAmethyst.png" alt="" />
+          <div>
+            <h1 id="hero-title">CraftAmethyst</h1>
+            <p>
+              <span class="lang-zh" lang="zh-CN"
+                >一个平平无奇的 Minecraft (Neo)Forge/Bukkit
+                开发组织。欢迎加入，一起参与项目或发起新项目。</span
+              ><span class="lang-en" lang="en"
+                >A mediocre Minecraft (Neo) Forge/Bukkit development
+                organization. Join us to contribute or start a project.</span
+              >
+            </p>
+          </div>
+        </section>
 
-      <section aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h1 id="projects-title"><span class="lang-zh" lang="zh-CN">项目</span><span class="lang-en" lang="en">Projects</span></h1>
-        </div>
+        <section aria-labelledby="projects-title">
+          <div class="section-heading">
+            <h1 id="projects-title">
+              <span class="lang-zh" lang="zh-CN">项目</span
+              ><span class="lang-en" lang="en">Projects</span>
+            </h1>
+          </div>
 
-        <div class="projects">
-          <article class="project">
-            <h3>Luminara</h3>
-            <p><span class="lang-zh" lang="zh-CN">为 Forge 与 Fabric 服务端提供 Bukkit、Spigot、Paper 插件兼容支持。</span><span class="lang-en" lang="en">Bukkit, Spigot, and Paper plugin compatibility for Forge and Fabric servers.</span></p>
-            <div class="project-links">
-              <a class="primary" href="https://craftamethyst.github.io/lumdoc/"><span class="lang-zh" lang="zh-CN">文档</span><span class="lang-en" lang="en">Docs</span> ↗</a>
-              <a href="https://craftamethyst.github.io/lumdl/"><span class="lang-zh" lang="zh-CN">下载</span><span class="lang-en" lang="en">Download</span> ↗</a>
-              <a href="https://github.com/CraftAmethyst/Luminara"><span class="lang-zh" lang="zh-CN">仓库</span><span class="lang-en" lang="en">Repository</span> ↗</a>
-            </div>
-          </article>
+          <div class="projects">
+            <article class="project">
+              <h3>Luminara</h3>
+              <p>
+                <span class="lang-zh" lang="zh-CN"
+                  >为 Forge 与 Fabric 服务端提供 Bukkit、Spigot、Paper
+                  插件兼容支持。</span
+                ><span class="lang-en" lang="en"
+                  >Bukkit, Spigot, and Paper plugin compatibility for Forge and
+                  Fabric servers.</span
+                >
+              </p>
+              <div class="project-links">
+                <a
+                  class="primary"
+                  href="https://craftamethyst.github.io/lumdoc/"
+                  ><span class="lang-zh" lang="zh-CN">文档</span
+                  ><span class="lang-en" lang="en">Docs</span> ↗</a
+                >
+                <a href="https://craftamethyst.github.io/lumdl/"
+                  ><span class="lang-zh" lang="zh-CN">下载</span
+                  ><span class="lang-en" lang="en">Download</span> ↗</a
+                >
+                <a href="https://github.com/CraftAmethyst/Luminara"
+                  ><span class="lang-zh" lang="zh-CN">仓库</span
+                  ><span class="lang-en" lang="en">Repository</span> ↗</a
+                >
+              </div>
+            </article>
 
-          <article class="project">
-            <h3>fakeplayer-QM</h3>
-            <p><span class="lang-zh" lang="zh-CN">Minecraft 服务端假人插件，可生成并控制假人玩家。</span><span class="lang-en" lang="en">A Minecraft server plugin to spawn and control fake players.</span></p>
-            <div class="project-links">
-              <a class="primary" href="https://craftamethyst.github.io/fpdoc"><span class="lang-zh" lang="zh-CN">文档</span><span class="lang-en" lang="en">Docs</span> ↗</a>
-              <a href="https://github.com/CraftAmethyst/fakeplayer-QM"><span class="lang-zh" lang="zh-CN">仓库</span><span class="lang-en" lang="en">Repository</span> ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
+            <article class="project">
+              <h3>fakeplayer-QM</h3>
+              <p>
+                <span class="lang-zh" lang="zh-CN"
+                  >Minecraft 服务端假人插件，可生成并控制假人玩家。</span
+                ><span class="lang-en" lang="en"
+                  >A Minecraft server plugin to spawn and control fake
+                  players.</span
+                >
+              </p>
+              <div class="project-links">
+                <a class="primary" href="https://craftamethyst.github.io/fpdoc"
+                  ><span class="lang-zh" lang="zh-CN">文档</span
+                  ><span class="lang-en" lang="en">Docs</span> ↗</a
+                >
+                <a href="https://github.com/CraftAmethyst/fakeplayer-QM"
+                  ><span class="lang-zh" lang="zh-CN">仓库</span
+                  ><span class="lang-en" lang="en">Repository</span> ↗</a
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
 
-    <footer>
-      <span>© CraftAmethyst</span>
-      <a href="https://github.com/CraftAmethyst"><span class="lang-zh" lang="zh-CN">关注 GitHub</span><span class="lang-en" lang="en">Follow on GitHub</span> ↗</a>
-    </footer>
-  </div>
-</body>
+      <footer>
+        <span>© CraftAmethyst</span>
+        <a href="https://github.com/CraftAmethyst"
+          ><span class="lang-zh" lang="zh-CN">关注 GitHub</span
+          ><span class="lang-en" lang="en">Follow on GitHub</span> ↗</a
+        >
+      </footer>
+    </div>
+  </body>
 </html>

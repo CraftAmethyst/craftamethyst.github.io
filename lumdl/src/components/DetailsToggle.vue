@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { useI18n } from '@/i18n'
-import ChevronDownIcon from './icons/ChevronDownIcon.vue'
+import { useI18n } from "@/i18n";
+import ChevronDownIcon from "./icons/ChevronDownIcon.vue";
 
-defineProps<{ expanded: boolean; controls: string }>()
-const emit = defineEmits<{ toggle: [] }>()
-const { t } = useI18n()
+defineProps<{ expanded: boolean; controls: string }>();
+const emit = defineEmits<{ toggle: [] }>();
+const { t } = useI18n();
 </script>
 
 <template>
@@ -15,7 +15,7 @@ const { t } = useI18n()
     :aria-controls="controls"
     @click="emit('toggle')"
   >
-    {{ t('details') }}
+    {{ t("details") }}
     <ChevronDownIcon
       class="transition-transform"
       :class="{ 'rotate-180': expanded }"

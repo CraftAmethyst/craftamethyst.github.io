@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { ReleaseAsset } from '@/types/releases'
-import { formatBytes, loaderLabel } from '@/lib/format'
-import { useI18n } from '@/i18n'
-import ChecksumLine from './ChecksumLine.vue'
+import type { ReleaseAsset } from "@/types/releases";
+import { formatBytes, loaderLabel } from "@/lib/format";
+import { useI18n } from "@/i18n";
+import ChecksumLine from "./ChecksumLine.vue";
 
-const props = defineProps<{ asset: ReleaseAsset }>()
-const { t } = useI18n()
+const props = defineProps<{ asset: ReleaseAsset }>();
+const { t } = useI18n();
 </script>
 
 <template>
@@ -14,10 +14,7 @@ const { t } = useI18n()
       <span class="text-[12px] font-semibold">
         {{ loaderLabel(props.asset.loader) }}
       </span>
-      <span
-        v-if="props.asset.minecraft"
-        class="text-[11px] text-ink-muted"
-      >
+      <span v-if="props.asset.minecraft" class="text-[11px] text-ink-muted">
         Minecraft {{ props.asset.minecraft }}
       </span>
       <span class="text-line-strong" aria-hidden="true">·</span>
@@ -35,7 +32,7 @@ const { t } = useI18n()
       v-if="props.asset.compatibility !== 'supported'"
       class="mt-1 text-[11px] leading-relaxed text-danger"
     >
-      {{ t('unsupportedHint') }}
+      {{ t("unsupportedHint") }}
     </p>
   </div>
 </template>

@@ -31,7 +31,7 @@ description: 查看已知兼容的整合包、不兼容组件和 Luminara 服务
 | [落幕曲 Closing Song](https://www.mcmod.cn/modpack/1133.html)                                  | 1.20.1 Forge    | 🟢       | 🟢       |
 | [GregTech Odyssey](https://gtodyssey.com/)                                                     | 1.20.1 Forge    | 🟢       | 🟡       |
 | [香草纪元：食旅纪行 VanillaEra: FaresChron](https://www.mcmod.cn/modpack/1095.html)            | 1.20.1 Forge    | 🟢       | 🟡       |
-| [Better MC [FABRIC] BMC2](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc2)            | 1.20.1 Fabric    | 🟢       | 🟢       |
+| [Better MC [FABRIC] BMC2](https://www.curseforge.com/minecraft/modpacks/better-mc-fabric-bmc2) | 1.20.1 Fabric   | 🟢       | 🟢       |
 
 - 🟢 **良好兼容** — 开箱即用，无已知冲突。
 - 🟡 **有限兼容** — 可运行，但需附加条件（手动改配置、小功能缺失）。

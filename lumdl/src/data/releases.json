@@ -794,9 +794,7 @@
       "prerelease": false,
       "legacy": false,
       "assets": [],
-      "otherAssets": [
-        "Luminara.zip"
-      ]
+      "otherAssets": ["Luminara.zip"]
     },
     {
       "id": 234142518,

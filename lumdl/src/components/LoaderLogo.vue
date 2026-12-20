@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { Loader } from '@/types/releases'
-import forgeLogo from '@/assets/loaders/forge.svg'
-import neoforgeLogo from '@/assets/loaders/neoforge.svg'
-import fabricLogo from '@/assets/loaders/fabric.svg'
+import { computed } from "vue";
+import type { Loader } from "@/types/releases";
+import forgeLogo from "@/assets/loaders/forge.svg";
+import neoforgeLogo from "@/assets/loaders/neoforge.svg";
+import fabricLogo from "@/assets/loaders/fabric.svg";
 
-const props = defineProps<{ loader: Loader; invert?: boolean }>()
+const props = defineProps<{ loader: Loader; invert?: boolean }>();
 
 const LOGOS: Partial<Record<Loader, string>> = {
   forge: forgeLogo,
   neoforge: neoforgeLogo,
   fabric: fabricLogo,
-}
+};
 
-const logo = computed(() => LOGOS[props.loader] ?? null)
+const logo = computed(() => LOGOS[props.loader] ?? null);
 const filter = computed(() =>
-  props.invert && props.loader === 'forge'
-    ? 'brightness(0) invert(1)'
+  props.invert && props.loader === "forge"
+    ? "brightness(0) invert(1)"
     : undefined,
-)
+);
 </script>
 
 <template>

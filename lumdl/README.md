@@ -146,10 +146,10 @@ Cloudflare DNS 创建 CNAME：
 
 ```ts
 export const PROXIES = [
-  { id: 'ghfast', label: 'ghfast.top', prefix: 'https://ghfast.top/' },
-  { id: 'gh-proxy', label: 'gh-proxy.com', prefix: 'https://gh-proxy.com/' },
-  { id: 'ghproxy', label: 'ghproxy.net', prefix: 'https://ghproxy.net/' },
-]
+  { id: "ghfast", label: "ghfast.top", prefix: "https://ghfast.top/" },
+  { id: "gh-proxy", label: "gh-proxy.com", prefix: "https://gh-proxy.com/" },
+  { id: "ghproxy", label: "ghproxy.net", prefix: "https://ghproxy.net/" },
+];
 ```
 
 加速线路均为第三方服务，可能失效或篡改文件；页面始终展示 SHA-256 校验值，

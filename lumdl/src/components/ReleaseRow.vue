@@ -1,37 +1,34 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import type { Release } from '@/types/releases'
-import { formatDate } from '@/lib/format'
-import {
-  releaseStatus,
-  statusBadgeClass,
-} from '@/lib/release-status'
-import { useI18n } from '@/i18n'
-import AssetActions from './AssetActions.vue'
-import AssetDetails from './AssetDetails.vue'
-import DetailsToggle from './DetailsToggle.vue'
-import ExternalIcon from './icons/ExternalIcon.vue'
+import { computed, ref } from "vue";
+import type { Release } from "@/types/releases";
+import { formatDate } from "@/lib/format";
+import { releaseStatus, statusBadgeClass } from "@/lib/release-status";
+import { useI18n } from "@/i18n";
+import AssetActions from "./AssetActions.vue";
+import AssetDetails from "./AssetDetails.vue";
+import DetailsToggle from "./DetailsToggle.vue";
+import ExternalIcon from "./icons/ExternalIcon.vue";
 
 const props = defineProps<{
-  release: Release
-  featured?: boolean
-}>()
+  release: Release;
+  featured?: boolean;
+}>();
 
-const { t, locale } = useI18n()
+const { t, locale } = useI18n();
 
-const status = computed(() => releaseStatus(props.release))
-const statusClass = computed(() => statusBadgeClass(status.value))
-const statusLabel = computed(() => t(status.value))
+const status = computed(() => releaseStatus(props.release));
+const statusClass = computed(() => statusBadgeClass(status.value));
+const statusLabel = computed(() => t(status.value));
 const zipOnly = computed(
   () =>
     props.release.otherAssets.length > 0 &&
     props.release.otherAssets.every((name) =>
-      name.toLowerCase().endsWith('.zip'),
+      name.toLowerCase().endsWith(".zip"),
     ),
-)
+);
 
-const expanded = ref(false)
-const detailsId = computed(() => `row-details-${props.release.id}`)
+const expanded = ref(false);
+const detailsId = computed(() => `row-details-${props.release.id}`);
 </script>
 
 <template>
@@ -53,19 +50,19 @@ const detailsId = computed(() => `row-details-${props.release.id}`)
       data-column="status"
     >
       <span v-if="featured" class="badge badge-brand">
-        {{ t('latest') }}
+        {{ t("latest") }}
       </span>
       <span class="badge" :class="statusClass">
         {{ statusLabel }}
       </span>
       <span v-if="release.legacy" class="badge badge-neutral">
-        {{ t('legacy') }}
+        {{ t("legacy") }}
       </span>
       <span v-if="!release.assets.length && zipOnly" class="badge badge-warn">
-        {{ t('onlyZip') }}
+        {{ t("onlyZip") }}
       </span>
       <span v-else-if="!release.assets.length" class="badge badge-warn">
-        {{ t('noJarBadge') }}
+        {{ t("noJarBadge") }}
       </span>
     </div>
 
@@ -98,20 +95,17 @@ const detailsId = computed(() => `row-details-${props.release.id}`)
           :asset="asset"
         />
       </div>
-      <p
-        v-else
-        class="py-2 text-[12px] leading-relaxed text-ink-muted"
-      >
-        {{ t('noJar') }}
+      <p v-else class="py-2 text-[12px] leading-relaxed text-ink-muted">
+        {{ t("noJar") }}
         <template v-if="release.otherAssets.length">
-          · {{ release.otherAssets.join(', ') }}
+          · {{ release.otherAssets.join(", ") }}
         </template>
         <a
           class="text-link ml-1 inline-flex items-center gap-0.5"
           :href="release.htmlUrl"
           rel="noopener noreferrer"
         >
-          {{ t('viewOnGithub') }}
+          {{ t("viewOnGithub") }}
           <ExternalIcon />
         </a>
       </p>
@@ -120,7 +114,7 @@ const detailsId = computed(() => `row-details-${props.release.id}`)
         :href="release.htmlUrl"
         rel="noopener noreferrer"
       >
-        {{ t('releaseNotes') }}
+        {{ t("releaseNotes") }}
         <ExternalIcon />
       </a>
     </div>

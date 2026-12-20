@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { Release } from '@/types/releases'
-import { useI18n } from '@/i18n'
-import { formatDate } from '@/lib/format'
-import { supportedAssets } from '@/lib/release-select'
-import AssetActions from './AssetActions.vue'
-import ExternalIcon from './icons/ExternalIcon.vue'
+import { computed } from "vue";
+import type { Release } from "@/types/releases";
+import { useI18n } from "@/i18n";
+import { formatDate } from "@/lib/format";
+import { supportedAssets } from "@/lib/release-select";
+import AssetActions from "./AssetActions.vue";
+import ExternalIcon from "./icons/ExternalIcon.vue";
 
-const props = defineProps<{ release: Release }>()
-const { t, locale } = useI18n()
-const assets = computed(() => supportedAssets(props.release))
+const props = defineProps<{ release: Release }>();
+const { t, locale } = useI18n();
+const assets = computed(() => supportedAssets(props.release));
 </script>
 
 <template>
@@ -19,12 +19,16 @@ const assets = computed(() => supportedAssets(props.release))
   >
     <div class="min-w-0">
       <h2 id="latest-stable-title" class="text-sm font-semibold text-brand-ink">
-        {{ t('latestStable') }}
+        {{ t("latestStable") }}
       </h2>
-      <p class="mt-0.5 wrap-anywhere text-2xl font-semibold tracking-tight tabular-nums">
+      <p
+        class="mt-0.5 wrap-anywhere text-2xl font-semibold tracking-tight tabular-nums"
+      >
         {{ release.version }}
       </p>
-      <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-ink-muted">
+      <div
+        class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-ink-muted"
+      >
         <time :datetime="release.publishedAt">
           {{ formatDate(release.publishedAt, locale) }}
         </time>
@@ -33,14 +37,19 @@ const assets = computed(() => supportedAssets(props.release))
           :href="release.htmlUrl"
           rel="noopener noreferrer"
         >
-          {{ t('releaseNotes') }}
+          {{ t("releaseNotes") }}
           <ExternalIcon />
         </a>
       </div>
     </div>
 
     <div class="flex flex-wrap gap-2 sm:justify-end">
-      <AssetActions v-for="asset in assets" :key="asset.id" :asset="asset" show-loader />
+      <AssetActions
+        v-for="asset in assets"
+        :key="asset.id"
+        :asset="asset"
+        show-loader
+      />
     </div>
   </section>
 </template>

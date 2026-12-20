@@ -1,38 +1,35 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
-import type { BranchId } from '@/types/releases'
-import { BRANCH_ORDER } from '@/content/branches'
-import { useI18n } from '@/i18n'
+import { computed, useId } from "vue";
+import type { BranchId } from "@/types/releases";
+import { BRANCH_ORDER } from "@/content/branches";
+import { useI18n } from "@/i18n";
 
 const props = defineProps<{
-  modelValue: BranchId
-  compact?: boolean
-}>()
+  modelValue: BranchId;
+  compact?: boolean;
+}>();
 
 const emit = defineEmits<{
-  'update:modelValue': [value: BranchId]
-}>()
+  "update:modelValue": [value: BranchId];
+}>();
 
-const { t } = useI18n()
-const uid = useId()
+const { t } = useI18n();
+const uid = useId();
 
 const model = computed({
   get: () => props.modelValue,
-  set: (value: BranchId) => emit('update:modelValue', value),
-})
+  set: (value: BranchId) => emit("update:modelValue", value),
+});
 
-const labels: Record<
-  BranchId,
-  'branchTrials' | 'branchFeudalKings'
-> = {
-  trials: 'branchTrials',
-  feudalkings: 'branchFeudalKings',
-}
+const labels: Record<BranchId, "branchTrials" | "branchFeudalKings"> = {
+  trials: "branchTrials",
+  feudalkings: "branchFeudalKings",
+};
 </script>
 
 <template>
   <fieldset class="m-0 min-w-0 border-0 p-0">
-    <legend class="sr-only">{{ t('branchGroup') }}</legend>
+    <legend class="sr-only">{{ t("branchGroup") }}</legend>
     <div class="segmented">
       <template v-for="branch in BRANCH_ORDER" :key="branch">
         <input
@@ -42,10 +39,7 @@ const labels: Record<
           :name="`${uid}-branch`"
           :value="branch"
         />
-        <label
-          :for="`${uid}-${branch}`"
-          :class="compact ? '!px-2 !py-1' : ''"
-        >
+        <label :for="`${uid}-${branch}`" :class="compact ? '!px-2 !py-1' : ''">
           {{ t(labels[branch]) }}
         </label>
       </template>

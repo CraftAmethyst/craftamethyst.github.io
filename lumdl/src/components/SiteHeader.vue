@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import logoUrl from '@/assets/brand/logo-64.png'
-import type { BranchId } from '@/types/releases'
-import type { Locale } from '@/i18n/types'
-import { useI18n } from '@/i18n'
-import GithubIcon from './icons/GithubIcon.vue'
+import { computed } from "vue";
+import logoUrl from "@/assets/brand/logo-64.png";
+import type { BranchId } from "@/types/releases";
+import type { Locale } from "@/i18n/types";
+import { useI18n } from "@/i18n";
+import GithubIcon from "./icons/GithubIcon.vue";
 
-const props = defineProps<{ locale: Locale; branch: BranchId }>()
-const { t } = useI18n()
+const props = defineProps<{ locale: Locale; branch: BranchId }>();
+const { t } = useI18n();
 
-const isZh = props.locale === 'zh'
-const homePath = isZh ? '/' : '/en/'
+const isZh = props.locale === "zh";
+const homePath = isZh ? "/" : "/en/";
 const otherPath = computed(
   () =>
-    `${isZh ? '/en/' : '/'}${
-      props.branch === 'feudalkings' ? '?branch=feudalkings' : ''
+    `${isZh ? "/en/" : "/"}${
+      props.branch === "feudalkings" ? "?branch=feudalkings" : ""
     }`,
-)
+);
 const docsUrl = isZh
-  ? 'https://craftamethyst.github.io/lumdoc/'
-  : 'https://craftamethyst.github.io/lumdoc/en/'
-const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
+  ? "https://craftamethyst.github.io/lumdoc/"
+  : "https://craftamethyst.github.io/lumdoc/en/";
+const githubUrl = "https://github.com/CraftAmethyst/Luminara";
 </script>
 
 <template>
@@ -45,14 +45,15 @@ const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
             :href="docsUrl"
             class="transition-colors hover:text-ink"
             rel="noopener noreferrer"
-          >{{ t('navDocs') }}</a>
+            >{{ t("navDocs") }}</a
+          >
           <a
             :href="githubUrl"
             class="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
             rel="noopener noreferrer"
           >
             <GithubIcon />
-            <span class="hidden sm:inline">{{ t('navGithub') }}</span>
+            <span class="hidden sm:inline">{{ t("navGithub") }}</span>
           </a>
         </nav>
 
@@ -61,7 +62,7 @@ const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
         <div class="flex items-center gap-1.5 text-[13px]">
           <template v-if="isZh">
             <span class="font-semibold text-ink" aria-current="page">
-              {{ t('languageZh') }}
+              {{ t("languageZh") }}
             </span>
             <span class="text-line-strong" aria-hidden="true">/</span>
             <a
@@ -69,7 +70,8 @@ const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
               hreflang="en"
               lang="en"
               class="text-ink-muted transition-colors hover:text-ink"
-            >{{ t('languageEn') }}</a>
+              >{{ t("languageEn") }}</a
+            >
           </template>
           <template v-else>
             <a
@@ -77,10 +79,11 @@ const githubUrl = 'https://github.com/CraftAmethyst/Luminara'
               hreflang="zh-CN"
               lang="zh-CN"
               class="text-ink-muted transition-colors hover:text-ink"
-            >{{ t('languageZh') }}</a>
+              >{{ t("languageZh") }}</a
+            >
             <span class="text-line-strong" aria-hidden="true">/</span>
             <span class="font-semibold text-ink" aria-current="page">
-              {{ t('languageEn') }}
+              {{ t("languageEn") }}
             </span>
           </template>
         </div>

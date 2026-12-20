@@ -50,7 +50,7 @@ If the modpack you play is not on this list, don't worry. These are only the one
 
 - Plugins claiming to "automatically optimize server performance," such as LaggRemover. Such plugins often conflict with the server's own scheduling, and their benefits cannot be inferred from their names alone.
 - Anti-cheat plugins, such as GrimAC, Matrix, and Vulcan. They generally judge actions based only on vanilla behavior and may falsely flag mod items, entities, or interactions.
-This is not an exhaustive compatibility list. A plugin author's claim of "Paper support" does not equate to Luminara support; please check startup logs and plugin dependencies first, and verify on a test server before deploying.
+  This is not an exhaustive compatibility list. A plugin author's claim of "Paper support" does not equate to Luminara support; please check startup logs and plugin dependencies first, and verify on a test server before deploying.
 
 ## General / Large Modpack Optimizations
 

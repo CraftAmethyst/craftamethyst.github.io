@@ -9,12 +9,12 @@ This page covers the environment requirements, Gradle build, and main modules of
 
 ## Environment Requirements
 
-| Item | Requirement |
-| --- | --- |
-| Minecraft | `1.20.1` |
-| Java | 64-bit JDK `17` |
-| Gradle | Use the Gradle Wrapper `8.11` included in the repository; a separate Gradle installation is not required |
-| Network | The first build requires access to dependency repositories including the Gradle Plugin Portal, Mojang, Forge, Fabric, and Paper |
+| Item      | Requirement                                                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Minecraft | `1.20.1`                                                                                                                        |
+| Java      | 64-bit JDK `17`                                                                                                                 |
+| Gradle    | Use the Gradle Wrapper `8.11` included in the repository; a separate Gradle installation is not required                        |
+| Network   | The first build requires access to dependency repositories including the Gradle Plugin Portal, Mojang, Forge, Fabric, and Paper |
 
 Before building, make sure `JAVA_HOME` points to JDK 17 and `java -version` reports Java 17. The repository's root `gradle.properties` sets the Java toolchain version to 17.
 
@@ -74,11 +74,11 @@ CI runs `./gradlew build`, then copies the two loader JARs to the root `build/li
 
 The repository organizes its source code as a Gradle multi-project build:
 
-| Subproject | Contents |
-| --- | --- |
-| `common` | Luminara logic, Bukkit/Paper compatibility code, and shared resources used by both Forge and Fabric |
-| `fabric` | Fabric Loader entry points, Mixins, metadata, and Fabric-specific code |
-| `forge` | Forge entry points, Mixins, metadata, and Forge-specific code |
+| Subproject | Contents                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| `common`   | Luminara logic, Bukkit/Paper compatibility code, and shared resources used by both Forge and Fabric       |
+| `fabric`   | Fabric Loader entry points, Mixins, metadata, and Fabric-specific code                                    |
+| `forge`    | Forge entry points, Mixins, metadata, and Forge-specific code                                             |
 | `buildSrc` | Multi-project build conventions and tasks for verifying and preparing Paper source and generating patches |
 
 Shared behavior belongs in `common`; loader entry points, Mixins, services, and platform metadata belong in the corresponding `fabric` or `forge` subproject. After changing shared logic, use `./gradlew build` to check both loaders together.

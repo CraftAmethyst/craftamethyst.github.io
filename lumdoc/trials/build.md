@@ -9,12 +9,12 @@ description: 从源码构建 Minecraft 1.20.1 的 Forge 与 Fabric Luminara
 
 ## 环境要求
 
-| 项目 | 要求 |
-| --- | --- |
-| Minecraft | `1.20.1` |
-| Java | 64 位 JDK `17` |
-| Gradle | 使用仓库自带 Gradle Wrapper `8.11`，不需要单独安装 Gradle |
-| 网络 | 首次构建需访问 Gradle Plugin Portal、Mojang、Forge、Fabric、Paper 等依赖仓库 |
+| 项目      | 要求                                                                         |
+| --------- | ---------------------------------------------------------------------------- |
+| Minecraft | `1.20.1`                                                                     |
+| Java      | 64 位 JDK `17`                                                               |
+| Gradle    | 使用仓库自带 Gradle Wrapper `8.11`，不需要单独安装 Gradle                    |
+| 网络      | 首次构建需访问 Gradle Plugin Portal、Mojang、Forge、Fabric、Paper 等依赖仓库 |
 
 构建前确认 `JAVA_HOME` 指向 JDK 17，并且 `java -version` 显示 Java 17。仓库根目录的 `gradle.properties` 将 Java Toolchain 版本设为 17。
 
@@ -74,12 +74,12 @@ CI 执行 `./gradlew build`，然后将两个加载器 JAR 复制到根目录 `b
 
 仓库以 Gradle 多项目构建组织源码：
 
-| 子项目 | 内容 |
-| --- | --- |
-| `common` | Forge 与 Fabric 共用的 Luminara 逻辑、Bukkit/Paper 兼容代码和共享资源 |
-| `fabric` | Fabric Loader 入口、Mixin、元数据和 Fabric 专属代码 |
-| `forge` | Forge 入口、Mixin、元数据和 Forge 专属代码 |
-| `buildSrc` | 多项目构建约定及 Paper 源码校验、准备和补丁生成任务 |
+| 子项目     | 内容                                                                  |
+| ---------- | --------------------------------------------------------------------- |
+| `common`   | Forge 与 Fabric 共用的 Luminara 逻辑、Bukkit/Paper 兼容代码和共享资源 |
+| `fabric`   | Fabric Loader 入口、Mixin、元数据和 Fabric 专属代码                   |
+| `forge`    | Forge 入口、Mixin、元数据和 Forge 专属代码                            |
+| `buildSrc` | 多项目构建约定及 Paper 源码校验、准备和补丁生成任务                   |
 
 公共行为放在 `common`；加载器入口、Mixin、服务和平台元数据放在对应的 `fabric` 或 `forge` 子项目。改动公共逻辑后，应通过 `./gradlew build` 一并检查两个加载器。
 
@@ -94,4 +94,3 @@ common/src/paper/patches/org/bukkit/craftbukkit/v1_20_R1/CraftServer.java.patch
 ```
 
 修改后运行完整构建，确认补丁可以应用且两个加载器仍能通过 Paper API 校验。
-

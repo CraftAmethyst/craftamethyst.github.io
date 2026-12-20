@@ -1,5 +1,12 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
 import { useData, withBase } from "vitepress";
 
 const { lang } = useData();
@@ -68,13 +75,13 @@ const copy = computed(() =>
         docsTitle: "文档",
         footerNote: "Minecraft 混合服务端",
         socialNav: "社交链接",
-      }
+      },
 );
 
 const downloadUrl = computed(() =>
   isEn.value
     ? "https://lum-dl.rimecraft.top/en/"
-    : "https://lum-dl.rimecraft.top/"
+    : "https://lum-dl.rimecraft.top/",
 );
 
 const docs = computed(() => [
@@ -122,7 +129,7 @@ const guideBranches = computed(() => [
 ]);
 
 const guideLinks = computed(() =>
-  [docs.value[0], docs.value[1], docs.value[3]].filter(Boolean)
+  [docs.value[0], docs.value[1], docs.value[3]].filter(Boolean),
 );
 
 const guideOpen = ref(false);
@@ -144,8 +151,8 @@ function onGuideKeydown(event) {
 
   const focusable = Array.from(
     guideDialog.value.querySelectorAll(
-      'a[href], button:not([disabled]):not([tabindex="-1"])'
-    )
+      'a[href], button:not([disabled]):not([tabindex="-1"])',
+    ),
   ).filter((el) => el.offsetParent !== null);
   if (!focusable.length) return;
 
@@ -239,7 +246,9 @@ onBeforeUnmount(() => {
                 stroke-width="1.6"
                 stroke-linejoin="round"
               >
-                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                <path
+                  d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
+                />
               </svg>
               server/
             </span>
@@ -251,11 +260,13 @@ onBeforeUnmount(() => {
               <span class="lp-tree-folder">mods/</span>
             </div>
             <div class="lp-tree-line">
-              <span class="lp-tree-glyph">│  ├─</span>
-              <span class="lp-tree-file lp-tree-file--product">luminara.jar</span>
+              <span class="lp-tree-glyph">│ ├─</span>
+              <span class="lp-tree-file lp-tree-file--product"
+                >luminara.jar</span
+              >
             </div>
             <div class="lp-tree-line">
-              <span class="lp-tree-glyph">│  └─</span>
+              <span class="lp-tree-glyph">│ └─</span>
               <span class="lp-tree-file">example-mod.jar</span>
             </div>
             <div class="lp-tree-line">
@@ -263,12 +274,14 @@ onBeforeUnmount(() => {
               <span class="lp-tree-folder">plugins/</span>
             </div>
             <div class="lp-tree-line">
-              <span class="lp-tree-glyph">│  └─</span>
+              <span class="lp-tree-glyph">│ └─</span>
               <span class="lp-tree-file">example-plugin.jar</span>
             </div>
             <div class="lp-tree-line">
               <span class="lp-tree-glyph">└─</span>
-              <span class="lp-tree-file lp-tree-file--product">luminara.yml</span>
+              <span class="lp-tree-file lp-tree-file--product"
+                >luminara.yml</span
+              >
             </div>
           </div>
         </div>
@@ -327,10 +340,7 @@ onBeforeUnmount(() => {
           rel="noreferrer"
           >GitHub</a
         >
-        <a
-          href="https://discord.gg/xn8KGphcvS"
-          target="_blank"
-          rel="noreferrer"
+        <a href="https://discord.gg/xn8KGphcvS" target="_blank" rel="noreferrer"
           >Discord</a
         >
         <a
@@ -344,11 +354,7 @@ onBeforeUnmount(() => {
 
     <Teleport to="body">
       <Transition name="lp-guide">
-        <div
-          v-if="guideOpen"
-          class="lp-guide-overlay"
-          @click.self="closeGuide"
-        >
+        <div v-if="guideOpen" class="lp-guide-overlay" @click.self="closeGuide">
           <div
             ref="guideDialog"
             class="lp-guide"
@@ -435,7 +441,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 3vw;
   padding: clamp(3.75rem, 5vw, 5rem) var(--gutter) clamp(11rem, 14vw, 15rem);
-  background: #98d4ff url("../images/valley.png") center bottom / 100% 100% no-repeat;
+  background: #98d4ff url("../images/valley.png") center bottom / 100% 100%
+    no-repeat;
   image-rendering: pixelated;
 }
 
@@ -530,7 +537,8 @@ onBeforeUnmount(() => {
   width: 1.125rem;
   height: 1.125rem;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 
 .lp-button--soft::before {
@@ -547,13 +555,17 @@ onBeforeUnmount(() => {
   border: 1px solid #fff;
   border-radius: 1.125rem;
   background: rgb(249 253 255 / 94%);
-  box-shadow: 0 4px 0 rgb(85 149 194 / 25%), 0 16px 36px -12px rgb(32 83 135 / 28%);
+  box-shadow:
+    0 4px 0 rgb(85 149 194 / 25%),
+    0 16px 36px -12px rgb(32 83 135 / 28%);
 }
 
 .dark .lp-directory {
   border-color: #506e98;
   background: rgb(12 31 58 / 94%);
-  box-shadow: 0 4px 0 #142d53, 0 16px 36px -12px #10203c;
+  box-shadow:
+    0 4px 0 #142d53,
+    0 16px 36px -12px #10203c;
 }
 
 .lp-dir-head,
@@ -638,7 +650,8 @@ onBeforeUnmount(() => {
   width: 1rem;
   height: 1rem;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M3 1h6l4 4v10H3z M9 1v4h4 M5 8h6m-6 3h4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M3 1h6l4 4v10H3z M9 1v4h4 M5 8h6m-6 3h4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 
 .lp-tree-file--product {
