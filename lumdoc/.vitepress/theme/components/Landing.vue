@@ -80,8 +80,8 @@ const copy = computed(() =>
 
 const downloadUrl = computed(() =>
   isEn.value
-    ? "https://lum-dl.rimecraft.top/en/"
-    : "https://lum-dl.rimecraft.top/",
+    ? "https://craftamethyst.github.io/lumdl/en/"
+    : "https://craftamethyst.github.io/lumdl/",
 );
 
 const docs = computed(() => [

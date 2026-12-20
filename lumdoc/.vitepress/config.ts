@@ -114,7 +114,7 @@ export default defineConfig({
               { text: "FAQ", link: "/en/faq" },
             ],
           },
-          { text: "Download", link: "https://lum-dl.rimecraft.top/en/" },
+          { text: "Download", link: "https://craftamethyst.github.io/lumdl/en/" },
         ],
         sidebar: {
           "/en/trials/": [

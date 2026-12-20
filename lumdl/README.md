@@ -113,7 +113,7 @@ Pages 项目 `luminara-dl-site` 已连接 GitHub 仓库
 - Build command：`npm ci && npm run build`
 - Output directory：`dist`
 - 环境变量：
-  - `SITE_URL=https://lum-dl.rimecraft.top`
+  - `SITE_URL=https://craftamethyst.github.io/lumdl/`
   - `NODE_VERSION=22`
 
 ### 自定义域名
@@ -125,7 +125,7 @@ Cloudflare DNS 创建 CNAME：
 - 目标：`luminara-dl-site.pages.dev`
 - 代理：已代理（橙色云）
 
-等 SSL 生效后访问 `https://lum-dl.rimecraft.top`。构建环境中的 `SITE_URL`
+等 SSL 生效后访问 `https://craftamethyst.github.io/lumdl/`。构建环境中的 `SITE_URL`
 已经指向该域名，不需要再改。
 
 ## 自动刷新版本数据
