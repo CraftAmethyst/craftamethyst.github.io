@@ -135,7 +135,7 @@ Cloudflare DNS 创建 CNAME：
 
 1. 用 `GITHUB_TOKEN` 抓取 Releases。
 2. 只有 `src/data/releases.json` 真正变化时才提交（忽略 `generatedAt`）。
-3. 推送触发 Cloudflare Pages Git 集成重新构建。
+3. 数据变更提交后，使用 `workflow_dispatch` 显式触发 `Deploy GitHub Pages`，构建并发布 `/lumdl/`（普通 `GITHUB_TOKEN` 推送不会自动触发 push workflow）。
 
 前提：本站已推送到 GitHub 仓库并启用 Actions。GitHub 会在仓库连续 60 天无活动后
 暂停定时工作流，需要时在 Actions 页面手动启用或运行一次。
