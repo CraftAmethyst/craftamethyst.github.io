@@ -1,8 +1,55 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T21:47:38.644Z",
+  "generatedAt": "2026-12-27T20:32:15.094Z",
   "repo": "CraftAmethyst/Luminara",
   "releases": [
+    {
+      "id": 499951461,
+      "tag": "Trials/2.0.0",
+      "tagPrefix": "Trials",
+      "branch": "trials",
+      "version": "2.0.0",
+      "name": "Trials/2.0.0",
+      "htmlUrl": "https://github.com/CraftAmethyst/Luminara/releases/tag/Trials/2.0.0",
+      "publishedAt": "2026-12-27T20:25:38Z",
+      "prerelease": false,
+      "legacy": false,
+      "assets": [
+        {
+          "id": 954266712,
+          "name": "luminara-forge-1.20.1-2.0.0.jar",
+          "size": 29633631,
+          "downloadUrl": "https://github.com/CraftAmethyst/Luminara/releases/download/Trials/2.0.0/luminara-forge-1.20.1-2.0.0.jar",
+          "loader": "forge",
+          "loaderSource": "filename",
+          "minecraft": "1.20.1",
+          "minecraftSource": "filename",
+          "compatibility": "supported",
+          "checksum": {
+            "sha256": "23f544f16c444952f4f69578ce97dfa6067657b366f490e6bb611184b31bda92",
+            "source": "github-digest",
+            "file": null
+          }
+        },
+        {
+          "id": 954266358,
+          "name": "luminara-fabric-1.20.1-2.0.0.jar",
+          "size": 32440787,
+          "downloadUrl": "https://github.com/CraftAmethyst/Luminara/releases/download/Trials/2.0.0/luminara-fabric-1.20.1-2.0.0.jar",
+          "loader": "fabric",
+          "loaderSource": "filename",
+          "minecraft": "1.20.1",
+          "minecraftSource": "filename",
+          "compatibility": "supported",
+          "checksum": {
+            "sha256": "6d1c3f1df51bed9b474b477e264284959ea77ad1a67af1cf3b752501cfa22f6a",
+            "source": "github-digest",
+            "file": null
+          }
+        }
+      ],
+      "otherAssets": []
+    },
     {
       "id": 489125754,
       "tag": "Trials/2.0.0-alpha.4",
@@ -794,7 +841,9 @@
       "prerelease": false,
       "legacy": false,
       "assets": [],
-      "otherAssets": ["Luminara.zip"]
+      "otherAssets": [
+        "Luminara.zip"
+      ]
     },
     {
       "id": 234142518,
